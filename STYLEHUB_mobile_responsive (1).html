@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLEHUB - Clothing Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f8f8;
+    color: #222;
+}
+
+/* NAVBAR */
+header {
+    background: #171717;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d69b54;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a, .nav-buttons a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d69b54;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(#0008, #0008),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #d69b54;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* GENERAL SECTION */
+.section {
+    padding: 55px 7%;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* CATEGORY */
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    text-decoration: none;
+    color: white;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.category-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    transition: .3s;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-card h3 {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    background: #0009;
+    padding: 15px;
+}
+
+/* PRODUCTS */
+.products-section {
+    background: white;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000015;
+    padding-bottom: 20px;
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 15px 5px 8px;
+}
+
+.product-card p {
+    color: #777;
+    margin: 8px;
+}
+
+.product-card h4 {
+    color: #b77936;
+    font-size: 21px;
+    margin: 12px;
+}
+
+.buy-btn {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 11px 22px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+/* CART */
+.cart-section {
+    background: #f0ece6;
+}
+
+.cart-box {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    line-height: 2.5;
+}
+
+/* FORMS */
+.form-box {
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 13px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.form-box button:hover {
+    background: #d69b54;
+}
+
+.form-box p {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.form-box a {
+    color: #b77936;
+}
+
+/* ADMIN */
+.admin-section {
+    background: #eee9e2;
+}
+
+.admin-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-card {
+    background: #171717;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.admin-card p {
+    font-size: 30px;
+    color: #d69b54;
+    margin-top: 12px;
+}
+
+.admin-title {
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+/* ABOUT */
+.about-section {
+    background: white;
+    text-align: center;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #666;
+}
+
+/* FOOTER */
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #d69b54;
+}
+
+.copyright {
+    border-top: 1px solid #555;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    header {
+        justify-content: center;
+    }
+
+    .product-container,
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 600px) {
+    .product-container,
+    .category-container,
+    .admin-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .section {
+        padding: 35px 5%;
+    }
+}
+
+/* EXTRA RESPONSIVE IMPROVEMENTS */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+}
+
+nav a,
+.nav-buttons a {
+    padding: 8px 2px;
+}
+
+.category-container,
+.product-container,
+.admin-container {
+    width: 100%;
+}
+
+.category-card,
+.product-card {
+    min-width: 0;
+}
+
+.product-card img,
+.category-card img {
+    width: 100%;
+}
+
+.cart-box,
+.form-box {
+    width: 100%;
+}
+
+input,
+select,
+button {
+    max-width: 100%;
+    font-size: 16px; /* prevents unwanted zoom on many mobile browsers */
+}
+
+@media (max-width: 900px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        width: 100%;
+    }
+
+    nav,
+    .nav-buttons {
+        justify-content: center;
+    }
+
+    .category-container,
+    .product-container,
+    .admin-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 360px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 5vw, 42px);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 16px 4%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 10px 16px;
+    }
+
+    nav a,
+    .nav-buttons a {
+        font-size: 14px;
+    }
+
+    .nav-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 24px 16px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .section {
+        padding: 38px 5%;
+    }
+
+    .section h2 {
+        font-size: 25px;
+        margin-bottom: 24px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .category-card img {
+        height: 220px;
+    }
+
+    /* Two product cards per row on most phones */
+    .product-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding-bottom: 14px;
+    }
+
+    .product-card img {
+        height: 170px;
+        object-fit: cover;
+    }
+
+    .product-card h3 {
+        font-size: 15px;
+        line-height: 1.3;
+        margin: 10px 5px 6px;
+    }
+
+    .product-card p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .product-card h4 {
+        font-size: 17px;
+        margin: 9px 4px;
+    }
+
+    .buy-btn {
+        display: inline-block;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .admin-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-card {
+        padding: 22px 15px;
+    }
+
+    .admin-card p {
+        font-size: 25px;
+    }
+
+    .cart-box,
+    .form-box {
+        padding: 22px 16px;
+    }
+
+    .main-btn {
+        padding: 12px 18px;
+    }
+
+    footer {
+        padding: 32px 16px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 360px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 230px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 8px 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">STYLE<span>HUB</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#kids">Kids</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="#login">Login</a>
+        <a href="#cart">Cart 🛒</a>
+    </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div>
+        <h1>Fashion That Defines You</h1>
+        <p>Latest Fashion Trends For Men, Women and Kids</p>
+        <a href="#collection" class="main-btn">Shop Now</a>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="collection">
+    <h2>Shop By Category</h2>
+
+    <div class="category-container">
+
+        <a href="#men" class="category-card">
+            <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600" alt="Men">
+            <h3>Men Collection</h3>
+        </a>
+
+        <a href="#women" class="category-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Women">
+            <h3>Women Collection</h3>
+        </a>
+
+        <a href="#kids" class="category-card">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600" alt="Kids">
+            <h3>Kids Collection</h3>
+        </a>
+
+    </div>
+</section>
+
+<!-- MEN -->
+<section class="section products-section" id="men">
+    <h2>Men's Collection</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" alt="T-Shirt">
+            <h3>Classic Cotton T-Shirt</h3>
+            <p>Men | Casual Wear</p>
+            <h4>₹499</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Jeans">
+            <h3>Blue Denim Jeans</h3>
+            <p>Men | Denim Wear</p>
+            <h4>₹999</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500" alt="Jacket">
+            <h3>Classic Denim Jacket</h3>
+            <p>Men | Winter Wear</p>
+            <h4>₹1,499</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- WOMEN -->
+<section class="section products-section" id="women">
+    <h2>Women's Collection</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500" alt="Dress">
+            <h3>Floral Summer Dress</h3>
+            <p>Women | Western Wear</p>
+            <h4>₹899</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1564257577-0a6c2d0b9a2a?w=500" alt="Top">
+            <h3>Fashion Top</h3>
+            <p>Women | Casual Wear</p>
+            <h4>₹599</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500" alt="Party Dress">
+            <h3>Party Wear Dress</h3>
+            <p>Women | Party Wear</p>
+            <h4>₹1,299</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- KIDS -->
+<section class="section products-section" id="kids">
+    <h2>Kids Collection</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" alt="Kids Dress">
+            <h3>Kids Casual Dress</h3>
+            <p>Kids | Daily Wear</p>
+            <h4>₹399</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500" alt="Kids Shirt">
+            <h3>Kids Fashion Shirt</h3>
+            <p>Kids | Casual Wear</p>
+            <h4>₹349</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500" alt="Kids Outfit">
+            <h3>Kids Party Outfit</h3>
+            <p>Kids | Party Wear</p>
+            <h4>₹699</h4>
+            <a href="#cart" class="buy-btn">Add to Cart</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CART -->
+<section class="section cart-section" id="cart">
+    <h2>Shopping Cart</h2>
+
+    <div class="cart-box">
+        <p>Your shopping cart is ready!</p>
+        <p>Total Items: 0</p>
+        <p>Total Amount: ₹0</p>
+        <a href="#login" class="main-btn">Continue Shopping</a>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section class="section" id="login">
+    <div class="form-box">
+        <h2>Customer Login</h2>
+
+        <form action="#" method="get">
+            <input type="email" placeholder="Enter Email" required>
+            <input type="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>New Customer? <a href="#register">Register Here</a></p>
+    </div>
+</section>
+
+<!-- REGISTER -->
+<section class="section" id="register">
+    <div class="form-box">
+        <h2>Create Account</h2>
+
+        <form action="#" method="get">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="password" placeholder="Create Password" required>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</section>
+
+<!-- ADMIN -->
+<section class="section admin-section" id="admin">
+    <h2>Admin Dashboard</h2>
+
+    <div class="admin-container">
+        <div class="admin-card">
+            <h3>Total Products</h3>
+            <p>09</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Customers</h3>
+            <p>120</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Orders</h3>
+            <p>85</p>
+        </div>
+    </div>
+
+    <h3 class="admin-title">Add New Product</h3>
+
+    <div class="form-box">
+        <form action="#" method="get">
+            <input type="text" placeholder="Product Name" required>
+            <input type="number" placeholder="Product Price" required>
+
+            <select required>
+                <option value="">Select Category</option>
+                <option>Men</option>
+                <option>Women</option>
+                <option>Kids</option>
+            </select>
+
+            <input type="text" placeholder="Product Image URL">
+            <button type="submit">Add Product</button>
+        </form>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+    <h2>About STYLEHUB</h2>
+
+    <p>
+        STYLEHUB is a modern clothing store designed to
+        provide fashionable clothing for men, women and kids
+        at affordable prices. Our goal is to make fashion
+        shopping simple and comfortable for everyone.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <h2>STYLEHUB</h2>
+    <p>Your Fashion, Your Style!</p>
+    <p>Email: stylehub@example.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Location: Main Market Street, India</p>
+    <p class="copyright">© 2026 STYLEHUB. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
